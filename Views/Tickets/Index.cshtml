@@ -1,0 +1,46 @@
+﻿@model List<Collok1.Models.Ticket>
+
+<h2>Список билетов на рейс</h2>
+
+<p>
+    <a asp-action="Sale" class="btn btn-succes">+ Продать билет</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Место</th>
+            <th>Дата покупки</th>
+            <th>Цена</th>
+            <th>Регистрация</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.FIO</td>
+                <td>@t.SeatNumber</td>
+                <td>@t.Data.ToString("dd.mm.yy")</td>
+                <td>@t.Price</td>
+                <td>
+                    <form asp-action="ToggleCheckIn" method="post">
+                        <input type="hidden" name="id" value="@t.Id" />
+                        <button type="submit" class="btn btn-sm @(t.IsCheckedIn ?"btn-succes" : "btn-secondary")">
+                            @(t.IsCheckedIn ? "Зарегистрирован" : "Не зарегистрирован")
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    <a asp-action="Sale" asp-route-id ="@t.Id" class="btn btn-primary">✏</a>
+                    <form asp-action="Delete" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@t.Id"/>
+                        <button type="submit" class="btn btn-danger">🗑</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

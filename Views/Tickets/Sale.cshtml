@@ -1,0 +1,48 @@
+﻿@model Collok1.Models.Ticket
+
+<h2>@(Model.Id == 0 ? "Продажа билета" : "Редактирование билета")</h2>
+
+<form asp-action="Save" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div>
+        <label asp-for="FIO"></label>
+        <input asp-for="FIO" class="form-control" />
+        <span asp-validation-for="FIO" class="text-danger"></span>
+        <small>Пример: Иванов Иван Иванович</small>
+    </div>
+
+    <div>
+        <label asp-for="SeatNumber"></label>
+        <input asp-for="SeatNumber" class="form-control" />
+        <span asp-validation-for="SeatNumber" class="text-danger"></span>
+        <small>Число 1-32 + буква A-F (12A, 5C, 32F)</small>
+    </div>
+
+    <div>
+        <label asp-for="Price"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+        <small>Не менее 1000 руб</small>
+    </div>
+
+    <div>
+        <label asp-for="Data"></label>
+        <input asp-for="Data" readonly disabled class="form-control" />
+        <small>Дата покупки не редактируется</small>
+    </div>
+
+    <div>
+        <input asp-for="IsCheckedIn" />
+        <label asp-for="IsCheckedIn">Зарегистрирован</label>
+    </div>
+
+
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
